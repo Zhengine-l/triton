@@ -1,0 +1,41 @@
+# Configuration file for generate_graph_data.py
+# This file controls how graph_data.npz is generated from OpenMX output files.
+
+# Maximum number of atomic orbitals per atom.
+# Supported values: 14, 19, 26.
+# Must match the PAO basis-set definitions in utils_openmx/utils.py.
+nao_max: 14
+
+# Directory where graph_data.npz will be saved.
+graph_data_save_path: ./graph_data
+
+# Path to the read_openmx binary (or directory containing it).
+# If a directory is given, the binary is assumed to be named "read_openmx"
+# inside that directory.
+read_openmx_path: /path/to/read_openmx
+
+# Maximum allowed SCF iteration count.  Structures whose last SCF step
+# exceeds this threshold are considered non-converged and are skipped.
+max_SCF_skip: 200
+
+# Glob pattern that matches the directories containing the OpenMX output
+# files.  Shell wildcards (* and ?) are supported.
+# Example: "/data/calculations/*/", "./runs/struct_*/"
+scfout_paths: /path/to/scfout/directories/*/
+
+# Name of the OpenMX .dat input file inside each scfout directory.
+dat_file_name: input.dat
+
+# Name of the OpenMX standard-output file (.std) inside each scfout
+# directory.  Set to null (Python None) if no OpenMX computation was
+# performed and energy/SCF information is not available.
+std_file_name: input.std
+
+# Name of the self-consistent .scfout file inside each scfout directory.
+# Use "overlap.scfout" when only the overlap matrix is needed as the target
+# (i.e. no self-consistent Hamiltonian is required).
+scfout_file_name: input.scfout
+
+# Whether to generate graph_data.npz for a spin-orbit coupling (SOC)
+# Hamiltonian (true) or a non-SOC collinear Hamiltonian (false).
+soc_switch: false
